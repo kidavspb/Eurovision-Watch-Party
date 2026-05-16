@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eurovision Watch Party</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Vienna 2026 · локально в Wi‑Fi · <span id="headerProfileName">Пользователь 1</span></p>
+          <h1>Смотрим Евровидение</h1>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-live="polite">
+        <div class="stage-main" id="stageNow">
+          <p class="muted">Загрузка...</p>
+        </div>
+        <div class="stage-controls">
+          <div class="control-row">
+            <button id="prevEntry" type="button">Назад</button>
+            <button id="nextEntry" class="primary" type="button">Следующая страна</button>
+          </div>
+          <p class="sync-line" id="syncLine">Синхронизация...</p>
+        </div>
+      </section>
+
+      <main>
+        <div class="mobile-rank-tabs" role="tablist" aria-label="Выбор рейтинга">
+          <button class="is-active" data-rank-view="favorites" type="button" role="tab" aria-controls="favoritesColumn" aria-selected="true">Кто понравился</button>
+          <button data-rank-view="prediction" type="button" role="tab" aria-controls="predictionColumn" aria-selected="false">Кто победит</button>
+        </div>
+
+        <div class="rank-grid" id="rankGrid" data-active-view="favorites">
+          <section class="rank-column" id="favoritesColumn" data-rank-panel="favorites" aria-labelledby="favoritesTitle">
+            <div class="column-head">
+              <div>
+                <p class="eyebrow">Личный вкус</p>
+                <h2 id="favoritesTitle">Кто понравился</h2>
+              </div>
+              <span class="pill" id="favoritesCount">0</span>
+            </div>
+            <div class="empty-hint" id="favoritesHint"></div>
+            <div class="entry-list" id="favoritesActive" data-kind="favorites"></div>
+            <div class="locked-block">
+              <h3>Еще не выступили</h3>
+              <div class="entry-list locked" id="favoritesLocked"></div>
+            </div>
+          </section>
+
+          <section class="rank-column" id="predictionColumn" data-rank-panel="prediction" aria-labelledby="predictionTitle">
+            <div class="column-head">
+              <div>
+                <p class="eyebrow">Прогноз результата</p>
+                <h2 id="predictionTitle">Кто победит</h2>
+              </div>
+              <span class="pill" id="predictionCount">0</span>
+            </div>
+            <div class="empty-hint" id="predictionHint"></div>
+            <div class="entry-list" id="predictionActive" data-kind="prediction"></div>
+            <div class="locked-block">
+              <h3>Еще не выступили</h3>
+              <div class="entry-list locked" id="predictionLocked"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="profile-footer">
+        <div class="profile-card">
+          <span>Профиль этого устройства</span>
+          <div class="profile-buttons" role="group" aria-label="Выбор профиля">
+            <button class="chip" data-profile="user1" data-default-label="Пользователь 1" type="button">Пользователь 1</button>
+            <button class="chip" data-profile="user2" data-default-label="Пользователь 2" type="button">Пользователь 2</button>
+          </div>
+          <label class="name-label">
+            <span>Имя</span>
+            <input id="displayName" autocomplete="off" maxlength="60">
+          </label>
+        </div>
+      </footer>
+    </div>
+
+    <template id="entryTemplate">
+      <article class="entry-card">
+        <button class="drag-handle" type="button" aria-label="Перетащить">↕</button>
+        <div class="rank-badge"></div>
+        <div class="flag"></div>
+        <div class="entry-body">
+          <div class="entry-title-row">
+            <h3></h3>
+            <span class="status-tag"></span>
+          </div>
+          <p class="song-line"></p>
+        </div>
+        <div class="move-buttons">
+          <button data-action="up" type="button" aria-label="Выше">↑</button>
+          <button data-action="down" type="button" aria-label="Ниже">↓</button>
+        </div>
+      </article>
+    </template>
+
+    <div class="country-modal" id="countryModal" hidden>
+      <div class="modal-backdrop" data-action="close-modal"></div>
+      <article class="country-sheet" role="dialog" aria-modal="true" aria-labelledby="modalCountry">
+        <button class="modal-close" data-action="close-modal" type="button">Закрыть</button>
+        <div class="artist-photo" id="modalPhoto" data-has-image="false">
+          <img id="modalImage" alt="">
+        </div>
+        <div class="modal-content">
+          <p class="eyebrow" id="modalMeta"></p>
+          <h2 id="modalCountry"></h2>
+          <p class="modal-song" id="modalSong"></p>
+          <div class="details-grid modal-facts">
+            <span>Язык текста</span><strong id="modalLyricsLanguages"></strong>
+          </div>
+          <section class="video-links">
+            <h3>Видео и источник</h3>
+            <div class="video-link-list" id="modalVideos"></div>
+            <a id="modalOfficialUrl" target="_blank" rel="noreferrer">Открыть официальную страницу</a>
+          </section>
+          <label class="note-label modal-note">
+            <span>Моя заметка</span>
+            <textarea id="modalNote" rows="5" maxlength="1000" placeholder="Что запомнилось, как спелось, шанс на победу..."></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+
+    <div class="country-modal" id="lineupModal" hidden>
+      <div class="modal-backdrop" data-action="close-lineup"></div>
+      <article class="lineup-sheet" role="dialog" aria-modal="true" aria-labelledby="lineupTitle">
+        <button class="modal-close" data-action="close-lineup" type="button">Закрыть</button>
+        <div class="column-head">
+          <div>
+            <p class="eyebrow">Исходный порядок</p>
+            <h2 id="lineupTitle">Порядок выступлений</h2>
+          </div>
+          <span class="pill" id="lineupCount">0</span>
+        </div>
+        <div class="lineup-list compact" id="lineupList"></div>
+      </article>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

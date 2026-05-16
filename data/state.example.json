@@ -1,0 +1,146 @@
+{
+  "shared": {
+    "show_id": "grand-final",
+    "current_index": -1,
+    "version": 1,
+    "updated_at": "2026-05-16T00:00:00+00:00"
+  },
+  "users": {
+    "user1": {
+      "profile": "user1",
+      "display_name": "Пользователь 1",
+      "shows": {
+        "grand-final": {
+          "lists": {
+            "favorites": [
+              "denmark",
+              "germany",
+              "israel",
+              "belgium",
+              "albania",
+              "greece",
+              "ukraine",
+              "australia",
+              "serbia",
+              "malta",
+              "czechia",
+              "bulgaria",
+              "croatia",
+              "united-kingdom",
+              "france",
+              "moldova",
+              "finland",
+              "poland",
+              "lithuania",
+              "sweden",
+              "cyprus",
+              "italy",
+              "norway",
+              "romania",
+              "austria"
+            ],
+            "prediction": [
+              "denmark",
+              "germany",
+              "israel",
+              "belgium",
+              "albania",
+              "greece",
+              "ukraine",
+              "australia",
+              "serbia",
+              "malta",
+              "czechia",
+              "bulgaria",
+              "croatia",
+              "united-kingdom",
+              "france",
+              "moldova",
+              "finland",
+              "poland",
+              "lithuania",
+              "sweden",
+              "cyprus",
+              "italy",
+              "norway",
+              "romania",
+              "austria"
+            ]
+          },
+          "notes": {},
+          "updated_at": "2026-05-16T00:00:00+00:00"
+        }
+      },
+      "created_at": "2026-05-16T00:00:00+00:00",
+      "updated_at": "2026-05-16T00:00:00+00:00"
+    },
+    "user2": {
+      "profile": "user2",
+      "display_name": "Пользователь 2",
+      "shows": {
+        "grand-final": {
+          "lists": {
+            "favorites": [
+              "denmark",
+              "germany",
+              "israel",
+              "belgium",
+              "albania",
+              "greece",
+              "ukraine",
+              "australia",
+              "serbia",
+              "malta",
+              "czechia",
+              "bulgaria",
+              "croatia",
+              "united-kingdom",
+              "france",
+              "moldova",
+              "finland",
+              "poland",
+              "lithuania",
+              "sweden",
+              "cyprus",
+              "italy",
+              "norway",
+              "romania",
+              "austria"
+            ],
+            "prediction": [
+              "denmark",
+              "germany",
+              "israel",
+              "belgium",
+              "albania",
+              "greece",
+              "ukraine",
+              "australia",
+              "serbia",
+              "malta",
+              "czechia",
+              "bulgaria",
+              "croatia",
+              "united-kingdom",
+              "france",
+              "moldova",
+              "finland",
+              "poland",
+              "lithuania",
+              "sweden",
+              "cyprus",
+              "italy",
+              "norway",
+              "romania",
+              "austria"
+            ]
+          },
+          "notes": {},
+          "updated_at": "2026-05-16T00:00:00+00:00"
+        }
+      },
+      "created_at": "2026-05-16T00:00:00+00:00",
+      "updated_at": "2026-05-16T00:00:00+00:00"
+    }
+  }
+}

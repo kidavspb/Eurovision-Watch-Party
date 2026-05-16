@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+
+.DS_Store
+
+# Runtime state is created/updated by the local server.
+data/state.json
+data/backups/
+
+# Cached official photos are useful locally, but should not be committed unless
+# you have confirmed the rights for redistribution.
+web/photos/*.webp
+!web/photos/.gitkeep
